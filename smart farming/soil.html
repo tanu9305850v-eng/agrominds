@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Soil AI Analysis</title>
+
+<style>
+body{
+margin:0;
+font-family:Arial;
+background:#eef8ef;
+}
+
+/* Header */
+.header{
+background:#1b5e20;
+color:white;
+padding:20px;
+text-align:center;
+}
+
+.header h2{
+margin:0;
+}
+
+.header p{
+margin:5px 0 0;
+font-size:13px;
+color:#c8e6c9;
+}
+
+/* Container */
+.container{
+padding:20px;
+display:flex;
+gap:20px;
+flex-wrap:wrap;
+}
+
+/* Form box */
+.form-box{
+background:white;
+padding:20px;
+border-radius:12px;
+flex:1;
+min-width:280px;
+box-shadow:0 5px 15px rgba(0,0,0,0.1);
+}
+
+.form-box h3{
+color:#1b5e20;
+margin-bottom:15px;
+}
+
+input{
+width:100%;
+padding:10px;
+margin:8px 0;
+border:1px solid #ccc;
+border-radius:8px;
+outline:none;
+}
+
+input:focus{
+border-color:#2e7d32;
+}
+
+button{
+width:100%;
+padding:12px;
+background:#2e7d32;
+color:white;
+border:none;
+border-radius:8px;
+cursor:pointer;
+margin-top:10px;
+font-size:15px;
+}
+
+button:hover{
+background:#1b5e20;
+}
+
+/* Result box */
+.result{
+background:white;
+padding:20px;
+border-radius:12px;
+flex:1;
+min-width:280px;
+box-shadow:0 5px 15px rgba(0,0,0,0.1);
+}
+
+.result h3{
+color:#1b5e20;
+}
+
+.output{
+margin-top:10px;
+padding:15px;
+background:#f1f8e9;
+border-left:5px solid #2e7d32;
+border-radius:8px;
+display:none;
+}
+
+.small{
+font-size:13px;
+color:#666;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="header">
+<h2>🌱 Smart Soil AI Analysis</h2>
+<p>Enter soil values to get AI recommendations</p>
+</div>
+
+<div class="container">
+
+<!-- INPUT FORM -->
+<div class="form-box">
+<h3>Soil Data Input</h3>
+
+<input type="number" id="moisture" placeholder="Soil Moisture (%)">
+<input type="number" id="ph" placeholder="pH Level">
+<input type="number" id="nitrogen" placeholder="Nitrogen (N)">
+<input type="number" id="phosphorus" placeholder="Phosphorus (P)">
+<input type="number" id="potassium" placeholder="Potassium (K)">
+
+<button onclick="analyzeSoil()">Analyze Soil</button>
+</div>
+
+<!-- RESULT -->
+<div class="result">
+<h3>AI Recommendation</h3>
+<p class="small">Your soil analysis result will appear here</p>
+
+<div class="output" id="outputBox"></div>
+</div>
+
+</div>
+
+<script>
+function analyzeSoil(){
+
+let m = document.getElementById("moisture").value;
+let pH = document.getElementById("ph").value;
+let n = document.getElementById("nitrogen").value;
+let p = document.getElementById("phosphorus").value;
+let k = document.getElementById("potassium").value;
+
+let result = "";
+
+if(m < 30){
+result += "⚠ Soil is dry. Irrigation needed immediately.<br>";
+}else{
+result += "✅ Moisture level is good.<br>";
+}
+
+if(pH < 6){
+result += "⚠ Soil is acidic. Add lime to balance pH.<br>";
+}else if(pH > 7.5){
+result += "⚠ Soil is alkaline. Add organic compost.<br>";
+}else{
+result += "✅ pH level is optimal.<br>";
+}
+
+if(n < 40){
+result += "🌾 Low Nitrogen → Use urea-based fertilizer.<br>";
+}
+
+if(p < 30){
+result += "🌾 Low Phosphorus → Add DAP fertilizer.<br>";
+}
+
+if(k < 30){
+result += "🌾 Low Potassium → Use potash fertilizer.<br>";
+}
+
+document.getElementById("outputBox").style.display = "block";
+document.getElementById("outputBox").innerHTML = result;
+}
+</script>
+
+</body>
+</html>

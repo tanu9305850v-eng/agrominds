@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Smart Farming AI - Login / Sign Up</title>
+
+<style>
+body{
+margin:0;
+font-family:Arial;
+background:linear-gradient(120deg,#1b5e20,#66bb6a);
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+}
+
+/* Main box */
+.box{
+background:white;
+width:360px;
+border-radius:15px;
+box-shadow:0 10px 25px rgba(0,0,0,0.3);
+overflow:hidden;
+}
+
+/* Tabs */
+.tabs{
+display:flex;
+}
+
+.tabs button{
+flex:1;
+padding:15px;
+border:none;
+cursor:pointer;
+font-size:16px;
+font-weight:bold;
+background:#e0e0e0;
+transition:0.3s;
+}
+
+.tabs button.active{
+background:#2e7d32;
+color:white;
+}
+
+/* Form area */
+.form{
+padding:25px;
+display:none;
+}
+
+.form.active{
+display:block;
+}
+
+h2{
+text-align:center;
+color:#1b5e20;
+margin-bottom:15px;
+}
+
+input{
+width:100%;
+padding:10px;
+margin:10px 0;
+border:1px solid #ccc;
+border-radius:8px;
+outline:none;
+}
+
+input:focus{
+border-color:#2e7d32;
+}
+
+button.submit{
+width:100%;
+padding:12px;
+background:#2e7d32;
+color:white;
+border:none;
+border-radius:8px;
+cursor:pointer;
+font-size:16px;
+margin-top:10px;
+}
+
+button.submit:hover{
+background:#1b5e20;
+}
+
+.small{
+text-align:center;
+font-size:13px;
+margin-top:10px;
+color:#555;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="box">
+
+<!-- Tabs -->
+<div class="tabs">
+<button class="active" onclick="showForm('login')">Login</button>
+<button onclick="showForm('signup')">Sign Up</button>
+</div>
+
+<!-- Login Form -->
+<div id="login" class="form active">
+<h2>Login</h2>
+
+<input type="text" placeholder="Username">
+<input type="password" placeholder="Password">
+
+<button class="submit">Login</button>
+
+<div class="small">
+Forgot password?
+</div>
+</div>
+
+<!-- Signup Form -->
+<div id="signup" class="form">
+<h2>Sign Up</h2>
+
+<input type="text" placeholder="Full Name">
+<input type="email" placeholder="Email">
+<input type="password" placeholder="Password">
+<input type="password" placeholder="Confirm Password">
+
+<button class="submit">Create Account</button>
+
+<div class="small">
+Already have an account?
+</div>
+</div>
+
+</div>
+
+<script>
+function showForm(type){
+
+let login = document.getElementById("login");
+let signup = document.getElementById("signup");
+
+let buttons = document.querySelectorAll(".tabs button");
+
+buttons.forEach(btn => btn.classList.remove("active"));
+
+if(type === 'login'){
+login.classList.add("active");
+signup.classList.remove("active");
+buttons[0].classList.add("active");
+}
+else{
+signup.classList.add("active");
+login.classList.remove("active");
+buttons[1].classList.add("active");
+}
+
+}
+</script>
+
+</body>
+</html>
